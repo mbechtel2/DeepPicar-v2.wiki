@@ -129,3 +129,5 @@ Now that a neural network model has been trained, it can be used to control the 
 After doing so, there will be a delay (due the TensorFlow library being imported), after which performance statistics will again be printed out to the terminal. The same commands for manual control will work, however the car will steer itself after it has been given the command to move forward.
 
 If multiple trained neural network models are available, you can switch between them by changing the `save_dir` value in the `params.py` folder as seen above. In addition to creating the model's files, it is also used for importing the model for autonomous operation.
+
+When the car is stopped (i.e. the 'q' command), a video from the car's POV will be generated (by default, it is called "fpv-video.mp4"). For each frame in the video, there will also be a small box in the top left corner that displays the frame's number as well as the steering angle of the car at that frame. 
