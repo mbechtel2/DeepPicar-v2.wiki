@@ -73,7 +73,7 @@ Once finished, the connections should look similar to the image below.
 
 ![Assembly8](https://github.com/mbechtel2/DeepPicar-v2/raw/master/images/Assembly/Assembly8.jpg "Assembly Image 8")
 
-The final step is to then place and secure the position of the stand on the car (in this case, we used hot glue). 
+The final step is to then place and secure the position of the stand on the car (in this case, we used hot glue), and connect the external battery pack to the Raspberry Pi 3. You will need to secure the external battery pack on the car (or inside the stand if possible).
 
 ![Assembly9](https://github.com/mbechtel2/DeepPicar-v2/raw/master/images/Assembly/Assembly9.jpg "Assembly Image 9")
 
