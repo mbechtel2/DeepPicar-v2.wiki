@@ -19,6 +19,11 @@ Before running the code, though, some additional Python libraries need to be ins
 Other packages are then needed for communicating with and operating the camera sensor and the motorhat. For the camera, we use OpenCV which can be installed in python with:
 
 	$ sudo apt-get install python-opencv
+
+Another required package is PIL (for Image and ImageDraw), which is used for displaying driving statistics in first-person view (FPV) videos. It can be installed with:
+
+	$ pip install pillow
+	$ sudo apt-get install python-imaging
 	
 For the motorhat, we use the [Pololu DRV8835 dual motor driver kit](https://github.com/pololu/drv8835-motor-driver-rpi). The Adafruit MotorHAT or an Arduino can also be used for the motorhat, in which case, the [Adafruit MotorHAT Python Library](https://github.com/adafruit/Adafruit-Motor-HAT-Python-Library) or the `python-serial` package should be installed instead.
 
