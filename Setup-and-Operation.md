@@ -1,5 +1,3 @@
-**This page is currently a work in progress.**
-
 ## Setup
 
 This page details the steps for installing the DeepPicar software, and how to run the car both manually and autonomously. 
@@ -72,7 +70,8 @@ When running `picar-mini-kbd-common-py`, there are 3 command line options that c
 * '-t' or '--throttle': This sets the car's speed for when it is moving, and should be input as a percentage value. By default, this is set to 50%.
 * '-d' or '--dnn': This controls whether the DeepPicar should operated manually or autonomously. For manual control, do not list this option.
 * '-n' or '--ncpu': When running autonomously, this option changes the number of cores used by the neural network inferencing operation. By default, this is set to 2.
-
+* '-f' or '--fpvvideo': When running autonomously, this option has the car record a FPV video. Each frame also has its number and the car's steering angle at that frame printed in the top left corner.
+ 
 For example, to manually run the DeepPicar at 100% throttle, you would run
 
 	$ python picar-mini-kbd-common.py -t 100
@@ -104,13 +103,15 @@ Replace # above with the number of the dataset. For example, for the first datas
 
 In order to train the DeepPicar's neural network, some preliminary steps need to be taken in the `params.py` file. Specifically, 3 values need to be set:
 
-* 'save_dir': The name of the files created when the model is being trained. Effectively speaking, this is the model's name.
+* 'model_load_file': The name of the files created when the model is being trained. Effectively speaking, this is the model's name. 
 * 'epochs['train']': The datasets being used for training the model.
 * 'epochs['val']': The datasets being used for validating the model.
 
+All trained models will be saved to a directory named with the 'saved_dir' value. Three additional model files (model_load_file2,model_load_file3, and model_load_file4) are used by the evaluation scripts in the 'scripts' folder. For normal use, these files aren't necessary.
+
 For example, to train a model name "DeepPicarModel" using dataset 1, 2, 3 and 4 for training and datasets 5, 6, 7 and 8 for validation, you would make the following changes:
 
-	52		save_dir = os.path.abspath('DeepPicarModel')
+	30		model_load_file = os.path.abspath('DeepPicarModel')
 	.
 	.
 	.
@@ -133,6 +134,6 @@ Now that a neural network model has been trained, it can be used to control the 
 	
 After doing so, there will be a delay (due the TensorFlow library being imported), after which performance statistics will again be printed out to the terminal. The same commands for manual control will work, however the car will steer itself after it has been given the command to move forward.
 
-If multiple trained neural network models are available, you can switch between them by changing the `save_dir` value in the `params.py` folder as seen above. In addition to creating the model's files, it is also used for importing the model for autonomous operation.
+If multiple trained neural network models are available, you can switch between them by changing the `model_load_file` value in the `params.py` folder as seen above. In addition to creating the model's files, it is also used for importing the model for autonomous operation.
 
 When the car is stopped (i.e. the 'q' command), a video from the car's POV will be generated (by default, it is called "fpv-video.mp4"). For each frame in the video, there will also be a small box in the top left corner that displays the frame's number as well as the steering angle of the car at that frame. 
