@@ -1,5 +1,3 @@
-**This page is currently a work in progress.**
-
 ## Building DeepPicar
 
 This page details the parts needed and steps necessary for building the DeepPicar.
