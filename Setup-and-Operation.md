@@ -2,7 +2,7 @@
 
 This page details the steps for installing the DeepPicar software, and how to run the car both manually and autonomously. 
 
-It is assumed that a Raspberry Pi 3 is available with an operating system already installed. If this isn't the case, it can be done by following the steps in [Installing Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/). We use [Ubuntu MATE 16.04.2](https://ubuntu-mate.org), however all steps below should work on Raspbian as well.
+It is assumed that a Raspberry Pi 3 is available with an operating system already installed. If this isn't the case, it can be done by following the steps in [Installing Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/). We have used both [Raspbian Stretch](https://www.raspberrypi.org/downloads/raspbian/) and [Ubuntu MATE](https://ubuntu-mate.org) on the Pi 3 Model B, but would recommend Stretch for newer Pi 3 models such as the A+ or B+.
 
 ### Installation
 
@@ -29,7 +29,7 @@ Finally, TensorFlow needs to be installed in order to train and run the DeepPica
 
 	$ pip install tensorflow
 	
-This will install the CPU-only version of TensorFlow. The GPU version cannot be used as the Pi 3 doesn't have a CUDA compatible GPU. You can refer to [https://www.tensorflow.org/install/pip](https://www.tensorflow.org/install/pip) for more in-depth TensorFlow installtion instructions and options.
+This will install the CPU-only version of TensorFlow. The GPU version cannot be used as the Pi 3 doesn't have a CUDA compatible GPU. You can refer to [https://www.tensorflow.org/install/pip](https://www.tensorflow.org/install/pip) for more in-depth TensorFlow installation instructions and options.
 
 ## Running the DeepPicar 
 
