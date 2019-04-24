@@ -37,11 +37,11 @@ This will install the CPU-only version of TensorFlow. The GPU version cannot be 
 
 If all the prerequisite packages were installed successfully, then you can now control the DeepPicar manually by invoking the `picar-mini-kbd-common.py` file from the DeepPicar code. From a terminal, you can input
 
-	$ python picar-mini-kbd-common.py
+	$ sudo python picar-mini-kbd-common.py
 	
 or
 
-	$ ./picar-mini-kbd-common.py
+	$ sudo ./picar-mini-kbd-common.py
 	
 After the program starts, performance statistics will be printed to the terminal and a new OpenCV window will be opened. Make sure to select this new window, or inputs will not work. 
 
@@ -74,11 +74,11 @@ When running `picar-mini-kbd-common-py`, there are 3 command line options that c
  
 For example, to manually run the DeepPicar at 100% throttle, you would run
 
-	$ python picar-mini-kbd-common.py -t 100
+	$ sudo python picar-mini-kbd-common.py -t 100
 	
 To run autonomously at full throttle with all cores available to the neural network, you would instead run
 
-	$ python picar-mini-kbd-common.py -t 100 -n 4 -d
+	$ sudo python picar-mini-kbd-common.py -t 100 -n 4 -d
 	
 ### Data Collection
 
@@ -89,11 +89,14 @@ In order to collect data while manually controlling the DeepPicar, there is an a
 * 'out-video.avi': A video file that shows a first-person view of the DeepPicar while it was driving. It is created from all of the frames collected while the car was operating.
 * 'out-key.csv': A CSV file that contains each frame's information. Specifically, it has the frame number and the car's steering angle at that frame.
 
-In order to keep the collected data, both files need to be moved to the `datafiles` folder and renamed with their unique dataset number. This can be done with
+In order to keep the collected data, both files need to be moved to the `epochs` folder and renamed with their unique dataset number. This can be done with the create-epoch.sh script:
 
-	$ mv out-video.avi out-key.csv datafiles/
-	$ mv out-video.avi out-video-#.avi
-	$ mv out-key.csv out-key-#.csv
+	$ ./create-epoch.sh #
+
+This will move the out-video.avi and out-key.csv to the 'epochs' folder with the names out-video-#.avi and out-key-#.csv, respectively. The same can be done with by running: 
+
+	$ mv out-video.avi epochs/out-video-#.avi
+	$ mv out-key.csv epochs/out-key-#.csv
 	
 Replace # above with the number of the dataset. For example, for the first dataset, # should be 1. These steps need to be completed before the next dataset is recorded. *If not, the collected data will be overwritten*.
 
@@ -130,7 +133,7 @@ This will then run through 2000 training steps, and, when finished, will result 
 
 Now that a neural network model has been trained, it can be used to control the DeepPicar autonomously. This can be done by using the `-d` command line option when running `picar-mini-kbd-common.py`:
 
-	$ python picar-mini-kbd-common.py -d
+	$ sudo python picar-mini-kbd-common.py -d
 	
 After doing so, there will be a delay (due the TensorFlow library being imported), after which performance statistics will again be printed out to the terminal. The same commands for manual control will work, however the car will steer itself after it has been given the command to move forward.
 
