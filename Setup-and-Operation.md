@@ -28,7 +28,7 @@ For the motorhat, we use the [Pololu DRV8835 dual motor driver kit](https://gith
 Finally, TensorFlow needs to be installed in order to train and run the DeepPicar's neural network. Since the Raspberry Pi 3 is officially supported by Google, TensorFlow can be installed by running:
 
 	$ sudo apt-get install libhdf5-dev #Needed for h5py
-	$ pip install tensorflow
+	$ pip install --no-cache-dir tensorflow
 	
 This will install the CPU-only version of TensorFlow. The GPU version cannot be used as the Pi 3 doesn't have a CUDA compatible GPU. You can refer to [https://www.tensorflow.org/install/pip](https://www.tensorflow.org/install/pip) for more in-depth TensorFlow installation instructions and options.
 
