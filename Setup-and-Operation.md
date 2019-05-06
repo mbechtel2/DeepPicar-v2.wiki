@@ -20,15 +20,15 @@ Other packages are then needed for communicating with and operating the camera s
 
 Another required package is PIL (for Image and ImageDraw), which is used for displaying driving statistics in first-person view (FPV) videos. It can be installed with:
 
-	$ pip install pillow
+	$ sudo pip install pillow
 	$ sudo apt-get install python-imaging
 	
 For the motorhat, we use the [Pololu DRV8835 dual motor driver kit](https://github.com/pololu/drv8835-motor-driver-rpi). The Adafruit MotorHAT or an Arduino can also be used for the motorhat, in which case, the [Adafruit MotorHAT Python Library](https://github.com/adafruit/Adafruit-Motor-HAT-Python-Library) or the `python-serial` package should be installed instead.
 
-Finally, TensorFlow needs to be installed in order to train and run the DeepPicar's neural network. Since the Raspberry Pi 3 is officially supported by Google, TensorFlow can be installed by running:
+Finally, TensorFlow needs to be installed in order to train and run the DeepPicar's neural network (while the version shouldn't matter, 1.12.0 and 1.13.1 are broken, so we recommend 1.11.0 or earlier). Since the Raspberry Pi 3 is officially supported by Google, TensorFlow can be installed by running:
 
 	$ sudo apt-get install libhdf5-dev #Needed for h5py
-	$ pip install --no-cache-dir tensorflow
+	$ sudo pip install --no-cache-dir tensorflow==1.11.0
 	
 This will install the CPU-only version of TensorFlow. The GPU version cannot be used as the Pi 3 doesn't have a CUDA compatible GPU. You can refer to [https://www.tensorflow.org/install/pip](https://www.tensorflow.org/install/pip) for more in-depth TensorFlow installation instructions and options.
 
