@@ -2,7 +2,7 @@
 
 This page details the steps for installing the DeepPicar software, and how to run the car both manually and autonomously. 
 
-It is assumed that a Raspberry Pi 3 is available with an operating system already installed. If this isn't the case, it can be done by following the steps in [Installing Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/). We have used both [Raspbian Stretch](https://www.raspberrypi.org/downloads/raspbian/) and [Ubuntu MATE](https://ubuntu-mate.org) on the Pi 3 Model B, but would recommend Stretch for newer Pi 3 models such as the A+ or B+.
+It is assumed that a Raspberry Pi 3/4 is available with an operating system already installed. If this isn't the case, it can be done by following the steps in [Installing Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/). We have used both [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) and [Ubuntu MATE](https://ubuntu-mate.org) on the Pi 3 Model B, but would recommend Raspbian Buster for newer Pi models such as the Pi 3 A+/B+ or the Pi 4.
 
 ### Installation
 
@@ -25,12 +25,13 @@ Another required package is PIL (for Image and ImageDraw), which is used for dis
 	
 For the motorhat, we use the [Pololu DRV8835 dual motor driver kit](https://github.com/pololu/drv8835-motor-driver-rpi). The Adafruit MotorHAT or an Arduino can also be used for the motorhat, in which case, the [Adafruit MotorHAT Python Library](https://github.com/adafruit/Adafruit-Motor-HAT-Python-Library) or the `python-serial` package should be installed instead.
 
-Finally, TensorFlow needs to be installed in order to train and run the DeepPicar's neural network (while the version shouldn't matter, 1.12.0 and 1.13.1 are broken, so we recommend 1.11.0 or earlier). Since the Raspberry Pi 3 is officially supported by Google, TensorFlow can be installed by running:
+Finally, TensorFlow needs to be installed in order to train and run the DeepPicar's neural network (while the version shouldn't matter, 1.12.0 and 1.13.1 are broken, so we recommend 1.11.0 or earlier). Since the Raspberry Pi 3/4 is officially supported by Google, TensorFlow can be installed by running:
 
 	$ sudo apt-get install libhdf5-dev #Needed for h5py
+	$ sudo pip install Cython==0.29.16 #Needed for h5py, Cython 3.0a1 results in an installation error
 	$ sudo pip install --no-cache-dir tensorflow==1.11.0
 	
-This will install the CPU-only version of TensorFlow. The GPU version cannot be used as the Pi 3 doesn't have a CUDA compatible GPU. You can refer to [https://www.tensorflow.org/install/pip](https://www.tensorflow.org/install/pip) for more in-depth TensorFlow installation instructions and options.
+This will install the CPU-only version of TensorFlow. The GPU version cannot be used as the Pi 3 and 4 don't have a CUDA compatible GPUs. You can refer to [https://www.tensorflow.org/install/pip](https://www.tensorflow.org/install/pip) for more in-depth TensorFlow installation instructions and options.
 
 ## Running the DeepPicar 
 
